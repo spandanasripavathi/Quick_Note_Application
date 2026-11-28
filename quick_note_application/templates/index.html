@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>QuickNote — Your thoughts, organized</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="QuickNote home">
+        <span class="brand-mark">q</span><span>quick<span class="brand-light">note</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" id="allNotesNav"><span class="nav-icon">▤</span> All notes <span class="nav-count" id="sideCount">0</span></button>
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <div class="tip-icon">✦</div>
+          <strong>A little space for big ideas.</strong>
+          <p>Keep your thoughts in one simple place.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">Q</div>
+          <div><strong>My workspace</strong><small>Personal notes</small></div>
+          <span class="profile-dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">YOUR PERSONAL SPACE</div>
+          <h1>Good ideas start here<span class="title-dot">.</span></h1>
+          <p class="subtitle">Capture a thought. Save it. Find it whenever you need it.</p>
+        </div>
+        <div class="top-pill"><span class="live-dot"></span> Your notes are saved locally</div>
+      </header>
+
+      <section class="workspace">
+        <section class="composer panel">
+          <div class="section-heading">
+            <div><span class="heading-icon">✎</span><h2>Write a note</h2></div>
+            <span class="keyboard-hint">A fresh thought?</span>
+          </div>
+          <textarea id="noteInput" maxlength="5000" placeholder="What's on your mind? Start typing here..."></textarea>
+          <div class="composer-footer">
+            <span class="char-count"><span id="charCount">0</span> / 5,000 characters</span>
+            <button class="save-button" id="saveButton"><span>＋</span> Save note <span class="button-arrow">→</span></button>
+          </div>
+          <div class="status-message" id="statusMessage" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="notes-section">
+          <div class="notes-toolbar">
+            <div>
+              <div class="section-heading notes-title"><h2>Your notes</h2><span class="count-badge" id="noteCount">0</span></div>
+              <p class="notes-subtitle">Everything you've saved, all in one place.</p>
+            </div>
+            <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search notes..." aria-label="Search notes"></label>
+          </div>
+          <div id="notesGrid" class="notes-grid">
+            <div class="loading-state">Loading your notes...</div>
+          </div>
+          <div class="footer-note"><span>✦</span> Small notes. Clear mind. <span class="footer-line"></span></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
